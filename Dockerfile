@@ -2,14 +2,14 @@
 # Built in CI on pull requests that change it (job `docker-build`); not published (P9-08).
 
 # python:3.15.2-slim-trixie (digest from docker-library/repo-info, 2026-10-27)
-FROM python:3.15.2-slim-trixie@sha256:197f6622a70b727a4e61bdac13a73b4e2b914b896aa5a729ceb1f45a09bde5fa AS build
+FROM python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS build
 WORKDIR /source
 COPY packages/ packages/
 RUN for package in packages/*/; do \
         python -m pip wheel --no-cache-dir --no-deps --wheel-dir /wheels "$package"; \
     done
 
-FROM python:3.15.2-slim-trixie@sha256:197f6622a70b727a4e61bdac13a73b4e2b914b896aa5a729ceb1f45a09bde5fa
+FROM python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 COPY --from=build /wheels /wheels
 RUN python -m pip install --no-cache-dir /wheels/*.whl \
     && rm -rf /wheels \
